@@ -1,0 +1,1 @@
+-- Zastarelo (v2). Šema v3 koristi segmente; ovaj fajl može da se obriše.

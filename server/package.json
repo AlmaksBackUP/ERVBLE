@@ -1,0 +1,24 @@
+{
+  "name": "ervble-server",
+  "version": "3.0.0",
+  "private": true,
+  "description": "ERV BLE - evidencija radnog vremena iz Wialon poruka",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "db:init": "node scripts/db-init.js",
+    "db:reset": "node scripts/db-init.js --reset",
+    "backfill": "node scripts/backfill.js",
+    "probe": "node scripts/probe.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.2",
+    "express": "^5.1.0",
+    "mysql2": "^3.14.5"
+  }
+}
