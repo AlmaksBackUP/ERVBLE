@@ -73,7 +73,7 @@ function Aplikacija({ loginUrl }) {
     (async () => {
       try {
         const svc = new URLSearchParams(window.location.search).get('svc_error');
-        if (svc) throw new Error(`Wialon: ${svc}`);
+        if (svc && svc !== '0') throw new Error(`Wialon: ${svc}`); // 0 = uspeh
         try {
           await prijavaIzUrl();
         } catch (e) {

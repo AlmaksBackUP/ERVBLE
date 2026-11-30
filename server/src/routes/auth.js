@@ -72,7 +72,7 @@ router.post('/auth/wialon', async (req, res) => {
   try {
     let r;
     const operateAs = user ? { operateAs: user } : {};
-    if (access_token) r = await poziv('token/login', { token: access_token, ...operateAs });
+    if (access_token) r = await poziv('token/login', { token: access_token }); // user_name je isti korisnik, operateAs ne treba
     else if (authHash) r = await poziv('core/use_auth_hash', { authHash, ...operateAs });
     else if (sid) r = await poziv('core/duplicate', { ...operateAs, continueCurrentSession: true }, sid);
     else return res.status(400).json({ error: 'Nedostaje access_token, sid ili authHash' });
