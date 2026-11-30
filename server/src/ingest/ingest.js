@@ -127,12 +127,14 @@ async function ciklus(s) {
   try {
     await s.ekskluzivno(async () => {
       const uredjaji = await upit(
-        `SELECT u.unit_id, u.naziv, st.obradjeno_do FROM uredjaji u
+        `SELECT u.unit_id, u.naziv, u.poslednja_poruka, st.obradjeno_do FROM uredjaji u
          LEFT JOIN ingest_stanje st ON st.unit_id = u.unit_id WHERE u.aktivan = 1`
       );
       for (const u of uredjaji) {
         const od = u.obradjeno_do ?? pocetakBezCheckpointa();
-        const doo = sada() - cfg.ingest.lagSec;
+        // Checkpoint ne ide dalje od poslednje poruke čitača: kad čitač ne radi (npr. prazna baterija)
+        // pa se vrati i pošalje zaostale poruke iz memorije, one se pokupe, ne preskoče.
+        const doo = Math.min(sada() - cfg.ingest.lagSec, u.poslednja_poruka ?? Infinity);
         const st = (status.uredjaji[u.unit_id] = { naziv: u.naziv, obradjeno_do: od, poruka: 0, greska: null });
         if (doo - od < 30) continue;
         try {
