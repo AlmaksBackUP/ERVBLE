@@ -88,11 +88,15 @@ router.post('/auth/wialon', async (req, res) => {
       await servis.osiguraj();
       dozvoljen = bact && bact === servis.bact;
     }
-    if (!dozvoljen) return res.status(403).json({ error: `Korisnik ${korisnik} nema pristup` });
+    if (!dozvoljen) {
+      console.warn(`[auth] odbijen ${korisnik} (bact ${bact}, servis ${servis.bact})`);
+      return res.status(403).json({ error: `Korisnik ${korisnik} nema pristup` });
+    }
 
     const exp = Math.floor(Date.now() / 1000) + cfg.auth.trajanjeH * 3600;
     res.json({ token: potpisi({ korisnik, bact, exp }), korisnik });
   } catch (e) {
+    console.warn(`[auth] Wialon prijava nije uspela: ${e.message}`);
     res.status(401).json({ error: `Wialon prijava nije uspela: ${e.message}` });
   }
 });

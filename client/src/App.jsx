@@ -72,7 +72,16 @@ function Aplikacija({ loginUrl }) {
   useEffect(() => {
     (async () => {
       try {
-        await prijavaIzUrl();
+        const svc = new URLSearchParams(window.location.search).get('svc_error');
+        if (svc) throw new Error(`Wialon: ${svc}`);
+        try {
+          await prijavaIzUrl();
+        } catch (e) {
+          // greška pri prijavi mora da se vidi (i kad je 401), inače izgleda kao petlja
+          setGreska(e.message);
+          setKorisnik(false);
+          return;
+        }
         const me = await api('/me');
         setKorisnik(me.korisnik);
         setUloga(me.uloga || 'admin');
