@@ -11,7 +11,7 @@ const T = {
     'nav.podesavanja': 'Podešavanja',
     'app.naslov': 'Evidencija radnog vremena',
     'app.ucitavanje': 'Učitavanje…',
-    'app.prijava': 'Prijava preko Wialona',
+    'app.prijava': 'Prijava',
     'app.odjava': 'Odjava',
     'app.jezik': 'Jezik',
     'app.zona': 'Vremenska zona',
